@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Service UI</title>
+</head>
+<body>
+    <h1>Music Service API Demo</h1>
+    
+    <h2>Get User by ID</h2>
+    <form id="get-user-form">
+        <input type="number" id="user-id" placeholder="User ID" required>
+        <button type="submit">Get User</button>
+    </form>
+    <pre id="user-result"></pre>
+    
+    <h2>Search Tracks by Genre</h2>
+    <form id="search-tracks-form">
+        <input type="text" id="genre" placeholder="Genre (e.g., Pop)" required>
+        <button type="submit">Search</button>
+    </form>
+    <pre id="tracks-result"></pre>
+    
+    <script>
+        document.getElementById('get-user-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = document.getElementById('user-id').value;
+            const response = await fetch(`http://127.0.0.1:8000/users/${userId}`);
+            const data = await response.json();
+            document.getElementById('user-result').textContent = JSON.stringify(data, null, 2);
+        });
+        
+        document.getElementById('search-tracks-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const genre = document.getElementById('genre').value;
+            const response = await fetch(`http://127.0.0.1:8000/tracks/?genre=${genre}`);
+            const data = await response.json();
+            document.getElementById('tracks-result').textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
